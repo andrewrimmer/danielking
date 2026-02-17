@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniel King — Grandmaster · Broadcaster · Author</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1a1a;
+            --cream: #f5f0e8;
+            --warm-white: #faf8f4;
+            --gold: #c4a35a;
+            --gold-light: #dcc07a;
+            --charcoal: #2d2d2d;
+            --muted: #7a7568;
+            --border: #e0dbd2;
+            --deep: #0d0d0d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--warm-white);
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(250, 248, 244, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(250, 248, 244, 0.97);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .nav-brand span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--ink);
+        }
+
+        .nav-cta {
+            background: var(--ink) !important;
+            color: var(--cream) !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            font-size: 0.85rem !important;
+            transition: background 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--charcoal) !important;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+            z-index: 101;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--ink);
+            transition: all 0.3s;
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            gap: 4rem;
+        }
+
+        .hero-text {
+            padding-top: 72px;
+        }
+
+        .hero-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.2s forwards;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.4s forwards;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-desc {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: var(--muted);
+            max-width: 480px;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.6s forwards;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.8s forwards;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #ff0000;
+            color: #fff;
+            padding: 0.85rem 1.8rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #cc0000;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            color: var(--ink);
+            padding: 0.85rem 1.8rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 2px solid var(--ink);
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--ink);
+            color: var(--cream);
+            transform: translateY(-1px);
+        }
+
+        .hero-visual {
+            position: relative;
+            padding-top: 72px;
+            opacity: 0;
+            animation: fadeIn 1s 0.5s forwards;
+        }
+
+        .hero-image-frame {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: var(--cream);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.08);
+        }
+
+        .hero-image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            margin-top: 0.2rem;
+        }
+
+        /* ─── SECTIONS ─── */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--muted);
+            max-width: 560px;
+            margin-bottom: 3rem;
+        }
+
+        /* ─── LATEST (YOUTUBE) ─── */
+        .latest {
+            background: var(--deep);
+            color: var(--cream);
+        }
+
+        .latest .section-desc {
+            color: #999;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .video-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .video-card iframe {
+            width: 100%;
+            aspect-ratio: 16/9;
+            display: block;
+            border: none;
+        }
+
+        .video-info {
+            padding: 1.2rem;
+        }
+
+        .video-info h3 {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 0.4rem;
+        }
+
+        .video-info h3 a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .video-info h3 a:hover {
+            color: var(--gold);
+        }
+
+        .video-info p {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .yt-subscribe {
+            margin-top: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .yt-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: #ff0000;
+            color: #fff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .yt-btn:hover {
+            background: #cc0000;
+        }
+
+        .patreon-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: #f96854;
+            color: #fff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .patreon-btn:hover {
+            background: #e55a47;
+        }
+
+        /* ─── ABOUT ─── */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-image {
+            aspect-ratio: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--muted);
+            margin-bottom: 1.2rem;
+        }
+
+        .about-text p strong {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .credentials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 2rem;
+        }
+
+        .credential {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            color: var(--muted);
+            transition: all 0.2s;
+        }
+
+        .credential:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* ─── WORK AREAS ─── */
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .work-card {
+            padding: 2.5rem 2rem;
+            background: var(--cream);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .work-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+        }
+
+        .work-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+        }
+
+        .work-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .work-icon {
+            font-size: 2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .work-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .work-card p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--muted);
+        }
+
+        /* ─── COURSES & BOOKS ─── */
+        .courses {
+            background: var(--cream);
+        }
+
+        .courses-featured {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .course-card {
+            background: var(--warm-white);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .course-card-top {
+            background: linear-gradient(145deg, var(--charcoal), var(--ink));
+            padding: 2rem;
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            position: relative;
+        }
+
+        .course-cover-img {
+            width: 120px;
+            flex-shrink: 0;
+            border-radius: 4px;
+            box-shadow: 4px 6px 16px rgba(0,0,0,0.3);
+        }
+
+        .course-card-top-text h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 1.3rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-card-top-text .course-author {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .course-card-top-text .course-format {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--gold);
+            color: var(--deep);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.7rem;
+            border-radius: 3px;
+        }
+
+        .course-card-body {
+            padding: 1.5rem 2rem 2rem;
+        }
+
+        .course-card-body p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .course-links {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .course-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .course-link--chessable {
+            background: #4a90d9;
+            color: #fff;
+        }
+
+        .course-link--chessable:hover {
+            background: #3a7bc0;
+        }
+
+        .course-link--book {
+            background: var(--ink);
+            color: var(--cream);
+        }
+
+        .course-link--book:hover {
+            background: var(--charcoal);
+        }
+
+        /* Books scroll (older titles) */
+        .books-scroll {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            scroll-snap-type: x mandatory;
+        }
+
+        .books-scroll::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .books-scroll::-webkit-scrollbar-track {
+            background: var(--border);
+            border-radius: 2px;
+        }
+
+        .books-scroll::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        .book-card {
+            flex: 0 0 140px;
+            scroll-snap-align: start;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .book-cover {
+            width: 140px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            box-shadow: 4px 8px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .book-cover:hover {
+            transform: translateY(-4px) rotate(-1deg);
+        }
+
+        .book-cover img {
+            width: 100%;
+            display: block;
+        }
+
+        .book-card h4 {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .book-card p {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .books-divider {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .books-divider h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .books-divider > p {
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin-bottom: 2rem;
+        }
+
+        /* ─── BROADCASTING ─── */
+        .broadcast-logos {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            opacity: 0.6;
+        }
+
+        .broadcast-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--muted);
+            letter-spacing: 0.02em;
+        }
+
+        .broadcast-logo.smaller {
+            font-size: 1.1rem;
+        }
+
+        .broadcast-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .broadcast-text p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .broadcast-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .highlight {
+            display: flex;
+            gap: 1rem;
+            align-items: start;
+            padding: 1.2rem;
+            background: var(--cream);
+            border-radius: 8px;
+        }
+
+        .highlight-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold);
+            white-space: nowrap;
+        }
+
+        .highlight p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--muted);
+        }
+
+        /* ─── COACHING / CORPORATE ─── */
+        .services {
+            background: var(--deep);
+            color: var(--cream);
+        }
+
+        .services .section-desc {
+            color: #999;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            padding: 3rem;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            background: rgba(255,255,255,0.07);
+            border-color: var(--gold);
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #999;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-link {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: gap 0.2s;
+        }
+
+        .service-link:hover {
+            gap: 0.8rem;
+        }
+
+        /* ─── CONTACT / FOOTER ─── */
+        .contact {
+            text-align: center;
+            padding: 8rem 2rem;
+        }
+
+        .contact .section-title {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact .section-desc {
+            margin: 0 auto 2.5rem;
+            text-align: center;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--ink);
+            color: var(--cream);
+            padding: 1rem 2.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .contact-btn:hover {
+            background: var(--charcoal);
+            transform: translateY(-2px);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover {
+            color: var(--gold);
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* ─── QUOTE BANNER ─── */
+        .quote-banner {
+            background: var(--cream);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .quote-banner blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+            font-style: italic;
+            line-height: 1.5;
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--charcoal);
+        }
+
+        .quote-banner cite {
+            display: block;
+            margin-top: 1.5rem;
+            font-family: 'Source Sans 3', sans-serif;
+            font-style: normal;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* ─── CHESSBASE SECTION ─── */
+        .chessbase-bar {
+            background: var(--ink);
+            padding: 3rem 2rem;
+        }
+
+        .chessbase-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .chessbase-text {
+            color: var(--cream);
+        }
+
+        .chessbase-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .chessbase-text p {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .chessbase-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .chessbase-link {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 0.6rem 1.2rem;
+            border: 1px solid rgba(196,163,90,0.3);
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .chessbase-link:hover {
+            background: var(--gold);
+            color: var(--deep);
+        }
+
+        /* ─── ANIMATIONS ─── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ─── MOBILE ─── */
+        @media (max-width: 968px) {
+            .hero {
+                grid-template-columns: 1fr;
+                min-height: auto;
+                padding-top: 120px;
+                padding-bottom: 4rem;
+                gap: 2rem;
+            }
+
+            .hero-visual {
+                padding-top: 0;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .hero-visual { order: -1; }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .work-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .broadcast-content {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .courses-featured {
+                grid-template-columns: 1fr;
+            }
+
+            /* Hamburger mobile menu */
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: var(--warm-white);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2.5rem;
+                z-index: 99;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 1.2rem;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .chessbase-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .work-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav id="nav">
+        <div class="nav-inner">
+            <a href="#" class="nav-brand">Daniel <span>King</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" onclick="closeMenu()">About</a></li>
+                <li><a href="#latest" onclick="closeMenu()">Videos</a></li>
+                <li><a href="#courses" onclick="closeMenu()">Courses</a></li>
+                <li><a href="#work" onclick="closeMenu()">Work</a></li>
+                <li><a href="#services" onclick="closeMenu()">Coaching</a></li>
+                <li><a href="#contact" class="nav-cta" onclick="closeMenu()">Get in Touch</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-text">
+            <p class="hero-label">Grandmaster · Broadcaster · Author</p>
+            <h1>Chess at the<br>highest <em>level</em></h1>
+            <p class="hero-desc">Grandmaster Daniel King has spent over 30 years at the forefront of professional chess — as a player, award-winning author, television presenter, and one of the game's most trusted voices.</p>
+            <div class="hero-actions">
+                <a href="https://www.youtube.com/@PowerPlayChess" class="btn-primary" target="_blank" rel="noopener">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"/></svg>
+                    Power Play Chess
+                </a>
+                <a href="https://www.patreon.com/powerplaychess" class="btn-secondary" target="_blank" rel="noopener">Support on Patreon</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">GM</div>
+                    <div class="stat-label">Since 1989</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Books</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">1000+</div>
+                    <div class="stat-label">Videos</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">30+</div>
+                    <div class="stat-label">Years Pro</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-image-frame">
+                <img src="images/daniel-king-hero.jpg" alt="Grandmaster Daniel King">
+            </div>
+        </div>
+    </section>
+
+    <!-- LATEST VIDEOS -->
+    <section class="latest" id="latest">
+        <div class="section-inner reveal">
+            <p class="section-label">Power Play Chess</p>
+            <h2 class="section-title" style="color: var(--cream);">Latest from YouTube</h2>
+            <p class="section-desc">Analysis from the world's top tournaments, opening tips, tactical puzzles, and conversations with leading players — new videos every week.</p>
+
+            <div class="video-grid">
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/ERB7Dn80Ito" title="Power Play Chess video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/2_R_RkU68xs" title="Power Play Chess video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-card">
+                    <iframe src="https://www.youtube.com/embed/5Zm9gR5fwk4" title="Power Play Chess video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <div class="yt-subscribe">
+                <a href="https://www.youtube.com/@PowerPlayChess" class="yt-btn" target="_blank" rel="noopener">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"/></svg>
+                    Subscribe on YouTube
+                </a>
+                <a href="https://www.patreon.com/powerplaychess" class="patreon-btn" target="_blank" rel="noopener">
+                    Support on Patreon
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHESSBASE BAR -->
+    <div class="chessbase-bar">
+        <div class="chessbase-inner">
+            <div class="chessbase-text">
+                <h3>Power Play Show on ChessBase</h3>
+                <p>Weekly show with puzzles, analysis, and instruction — live most Fridays</p>
+            </div>
+            <div class="chessbase-links">
+                <a href="https://en.chessbase.com/author/daniel-king" class="chessbase-link" target="_blank" rel="noopener">ChessBase</a>
+                <a href="https://www.chessable.com/author/DanielKing/" class="chessbase-link" target="_blank" rel="noopener">Chessable Courses</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="section-inner">
+            <div class="about-grid reveal">
+                <div class="about-image">
+                    <img src="images/daniel-king-about.webp" alt="Daniel King — photo by Lennart Ootes">
+                </div>
+                <div class="about-text">
+                    <p class="section-label">About</p>
+                    <h2>Thirty years at the board — and behind the microphone</h2>
+                    <p>Daniel King achieved the <strong>International Grandmaster</strong> title in 1989, going on to represent England at the European Team Championship and the historic Reykjavik summit where England defeated the Soviet Union.</p>
+                    <p>A career that began over the board evolved naturally into broadcasting, writing, and coaching. Daniel became a household name through his <strong>Channel 4 coverage</strong> of the 1993 World Championship from the Savoy, and has since commentated for the <strong>BBC, ESPN, Eurosport</strong>, and networks across Asia.</p>
+                    <p>Today, through his <strong>Power Play Chess</strong> YouTube channel, Patreon, ChessBase show, and Chessable courses, Daniel reaches hundreds of thousands of chess enthusiasts worldwide — combining deep grandmaster-level insight with a gift for making complex ideas accessible and entertaining.</p>
+                    <div class="credentials">
+                        <span class="credential">Grandmaster</span>
+                        <span class="credential">TV Presenter</span>
+                        <span class="credential">Live Commentator</span>
+                        <span class="credential">Author &times; 15+</span>
+                        <span class="credential">YouTube Creator</span>
+                        <span class="credential">Chess Coach</span>
+                        <span class="credential">Journalist</span>
+                        <span class="credential">Games Consultant</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTE -->
+    <div class="quote-banner">
+        <blockquote class="reveal">
+            "In almost every chess game there comes a moment when you just can't go on without tactics. You must strike — or risk giving away everything you've worked for."
+            <cite>Daniel King</cite>
+        </blockquote>
+    </div>
+
+    <!-- COURSES & BOOKS -->
+    <section class="courses" id="courses">
+        <div class="section-inner">
+            <p class="section-label">Courses &amp; Books</p>
+            <h2 class="section-title">Learn from a Grandmaster</h2>
+            <p class="section-desc">Daniel's latest opening manuals — available as Chessable interactive courses and printed books. A complete Black repertoire against 1.e4.</p>
+
+            <div class="courses-featured reveal">
+                <div class="course-card">
+                    <div class="course-card-top">
+                        <span class="course-badge">New</span>
+                        <img src="images/anti-sicilians.jpg" alt="King's Anti-Sicilians for Black cover" class="course-cover-img">
+                        <div class="course-card-top-text">
+                            <h3>King's Anti-Sicilians for Black</h3>
+                            <p class="course-author">Daniel King</p>
+                            <p class="course-format">Hardback &middot; 280 pages</p>
+                        </div>
+                    </div>
+                    <div class="course-card-body">
+                        <p>A complete repertoire against every Anti-Sicilian system — the Rossolimo, Alapin, Grand Prix Attack, Morra Gambit, Wing Gambit and more. The perfect companion to the Kalashnikov volume.</p>
+                        <div class="course-links">
+                            <a href="https://www.chessable.com/kings-anti-sicilians-for-black/course/139388/" class="course-link course-link--chessable" target="_blank" rel="noopener">Chessable Course</a>
+                            <a href="https://chess.co.uk/products/kings-anti-sicilians-for-black-daniel-king" class="course-link course-link--book" target="_blank" rel="noopener">Buy Book</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-card-top">
+                        <img src="images/kalashnikov.jpg" alt="King's Kalashnikov Sicilian cover" class="course-cover-img">
+                        <div class="course-card-top-text">
+                            <h3>King's Kalashnikov Sicilian</h3>
+                            <p class="course-author">Daniel King</p>
+                            <p class="course-format">Hardback &middot; 192 pages</p>
+                        </div>
+                    </div>
+                    <div class="course-card-body">
+                        <p>A sharp, ambitious repertoire for Black in the Sicilian. Surprise your opponents from move four with strategic concepts like "the Bad Bishop Bounce" and "Liberation Station."</p>
+                        <div class="course-links">
+                            <a href="https://www.chessable.com/kings-kalashnikov-sicilian/course/78873/" class="course-link course-link--chessable" target="_blank" rel="noopener">Chessable Course</a>
+                            <a href="https://chess.co.uk/products/kings-kalashnikov-sicilian-daniel-king" class="course-link course-link--book" target="_blank" rel="noopener">Buy Book</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="books-divider">
+                <h3>Selected Earlier Titles</h3>
+                <p>Over 15 titles covering openings, strategy, self-improvement, and some of chess history's most dramatic moments.</p>
+                <div class="books-scroll reveal">
+                    <a href="https://www.amazon.co.uk/dp/0713483229" class="book-card" data-asin="0713483229" target="_blank" rel="noopener">
+                        <div class="book-cover">
+                            <img src="images/kasparov-deeper-blue.jpg" alt="Kasparov v Deeper Blue cover">
+                        </div>
+                        <h4>Kasparov v Deeper Blue</h4>
+                        <p>1997</p>
+                    </a>
+                    <a href="https://www.amazon.co.uk/dp/0970481306" class="book-card" data-asin="0970481306" target="_blank" rel="noopener">
+                        <div class="book-cover">
+                            <img src="images/kasparov-world.jpg" alt="Kasparov Against the World cover">
+                        </div>
+                        <h4>Kasparov Against the World</h4>
+                        <p>2000</p>
+                    </a>
+                    <a href="https://www.amazon.co.uk/dp/0713470372" class="book-card" data-asin="0713470372" target="_blank" rel="noopener">
+                        <div class="book-cover">
+                            <img src="images/najdorf.jpg" alt="Winning with the Najdorf cover">
+                        </div>
+                        <h4>Winning with the Najdorf</h4>
+                        <p>1993</p>
+                    </a>
+                    <a href="https://www.amazon.co.uk/dp/0486427803" class="book-card" data-asin="0486427803" target="_blank" rel="noopener">
+                        <div class="book-cover">
+                            <img src="images/how-good.jpg" alt="How Good Is Your Chess? cover">
+                        </div>
+                        <h4>How Good Is Your Chess?</h4>
+                        <p>2003</p>
+                    </a>
+                    <a href="https://www.amazon.co.uk/dp/0713489332" class="book-card" data-asin="0713489332" target="_blank" rel="noopener">
+                        <div class="book-cover">
+                            <img src="images/test-chess.jpg" alt="Test Your Chess cover">
+                        </div>
+                        <h4>Test Your Chess</h4>
+                        <p>2007</p>
+                    </a>
+                    <a href="https://www.amazon.co.uk/dp/1857440722" class="book-card" data-asin="1857440722" target="_blank" rel="noopener">
+                        <div class="book-cover">
+                            <img src="images/how-to-win.jpg" alt="How to Win at Chess cover">
+                        </div>
+                        <h4>How to Win at Chess</h4>
+                        <p>1995</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORK AREAS -->
+    <section id="work">
+        <div class="section-inner">
+            <p class="section-label">What I Do</p>
+            <h2 class="section-title">Many sides of the board</h2>
+            <p class="section-desc">Three decades as a professional have taken Daniel from the tournament hall to the television studio, from the written page to the live stream.</p>
+
+            <div class="work-grid reveal">
+                <div class="work-card">
+                    <div class="work-icon">&#x1f4fa;</div>
+                    <h3>Broadcasting</h3>
+                    <p>From Channel 4's World Championship coverage to ESPN, BBC, Eurosport and beyond — bringing chess to mainstream audiences since 1993.</p>
+                </div>
+                <div class="work-card">
+                    <div class="work-icon">&#x1f3a5;</div>
+                    <h3>Power Play Chess</h3>
+                    <p>YouTube channel with 1000+ videos featuring top tournament analysis, opening ideas, tactical puzzles, and player interviews.</p>
+                </div>
+                <div class="work-card">
+                    <div class="work-icon">&#x1f4d6;</div>
+                    <h3>Writing</h3>
+                    <p>Award-winning author of over 15 books. Regular columns in CHESS Magazine (UK) and Schach 64 (Germany). Former Guardian columnist.</p>
+                </div>
+                <div class="work-card">
+                    <div class="work-icon">&#x1f3af;</div>
+                    <h3>Coaching</h3>
+                    <p>Private coaching and Chessable courses drawing on decades of professional experience. Has coached many of England's brightest prospects.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BROADCASTING HIGHLIGHTS -->
+    <section>
+        <div class="section-inner">
+            <p class="section-label">Broadcasting</p>
+            <h2 class="section-title">On screen &amp; on air</h2>
+
+            <div class="broadcast-logos reveal">
+                <span class="broadcast-logo">Channel 4</span>
+                <span class="broadcast-logo">BBC</span>
+                <span class="broadcast-logo">ESPN</span>
+                <span class="broadcast-logo">Eurosport</span>
+                <span class="broadcast-logo smaller">STAR TV</span>
+                <span class="broadcast-logo smaller">ChessBase</span>
+            </div>
+
+            <div class="broadcast-content reveal">
+                <div class="broadcast-text">
+                    <p>Daniel first reached a national audience through Channel 4's live coverage of the 1993 Kasparov&ndash;Short World Championship at the Savoy, London, alongside Carol Vorderman. The programme drew remarkable viewership and established Daniel as a chess personality who could connect with audiences far beyond the chess world.</p>
+                    <p>Since then, he has contributed to coverage of multiple World Championships and major events for broadcasters worldwide, and served as a key analyst during the historic Brains in Bahrain human-versus-machine contest.</p>
+                </div>
+                <div class="broadcast-highlights">
+                    <div class="highlight">
+                        <span class="highlight-year">1993</span>
+                        <p>Channel 4 — World Championship live from the Savoy, London</p>
+                    </div>
+                    <div class="highlight">
+                        <span class="highlight-year">1997</span>
+                        <p>Kasparov vs Deep Blue — on-site coverage of the legendary match</p>
+                    </div>
+                    <div class="highlight">
+                        <span class="highlight-year">1999</span>
+                        <p>Kasparov vs The World — daily MSN commentary for four months</p>
+                    </div>
+                    <div class="highlight">
+                        <span class="highlight-year">2002</span>
+                        <p>Brains in Bahrain — elite analytical team for the man vs machine contest</p>
+                    </div>
+                    <div class="highlight">
+                        <span class="highlight-year">2012+</span>
+                        <p>Power Play Chess YouTube — 1000+ videos and counting</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+        <div class="section-inner">
+            <p class="section-label">Services</p>
+            <h2 class="section-title" style="color: var(--cream);">Work with Daniel</h2>
+            <p class="section-desc">From private coaching to corporate entertainment, Daniel brings the same insight and charisma that has made him one of chess's most in-demand personalities.</p>
+
+            <div class="services-grid reveal">
+                <div class="service-card">
+                    <h3>Private Coaching</h3>
+                    <p>One-to-one and group coaching for players looking to improve. Drawing on decades of professional experience and a proven ability to communicate complex ideas clearly.</p>
+                    <a href="#contact" class="service-link">Enquire &#8594;</a>
+                </div>
+                <div class="service-card">
+                    <h3>Corporate Events</h3>
+                    <p>Chess-based team building, keynote speaking, and entertainment for corporate clients. Chess offers surprising lessons in strategy, decision-making, and performing under pressure.</p>
+                    <a href="#contact" class="service-link">Enquire &#8594;</a>
+                </div>
+                <div class="service-card">
+                    <h3>Live Commentary</h3>
+                    <p>Expert commentary and analysis for tournaments, exhibitions, and special events. Decades of experience making high-level chess accessible and entertaining for all audiences.</p>
+                    <a href="#contact" class="service-link">Enquire &#8594;</a>
+                </div>
+                <div class="service-card">
+                    <h3>Games Consultant</h3>
+                    <p>Consulting for television, film, and media productions requiring chess expertise. From scripting accurate game sequences to on-set advisory roles.</p>
+                    <a href="#contact" class="service-link">Enquire &#8594;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <div class="section-inner">
+            <p class="section-label">Get in Touch</p>
+            <h2 class="section-title">Let's talk</h2>
+            <p class="section-desc">For coaching enquiries, corporate events, media appearances, commentary bookings, or just to say hello.</p>
+            <a href="mailto:contact@danielking.biz" class="contact-btn">contact@danielking.biz</a>
+            <div class="social-links">
+                <a href="https://www.youtube.com/@PowerPlayChess" target="_blank" rel="noopener">YouTube</a>
+                <a href="https://www.patreon.com/powerplaychess" target="_blank" rel="noopener">Patreon</a>
+                <a href="https://x.com/danielkingchess" target="_blank" rel="noopener">X / Twitter</a>
+                <a href="https://en.chessbase.com/author/daniel-king" target="_blank" rel="noopener">ChessBase</a>
+                <a href="https://www.chessable.com/author/DanielKing/" target="_blank" rel="noopener">Chessable</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 Daniel King. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Nav scroll effect
+        window.addEventListener('scroll', () => {
+            document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Hamburger menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('show');
+        });
+
+        function closeMenu() {
+            navLinks.classList.remove('show');
+        }
+
+        // Reveal on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Geo-target Amazon links based on user locale
+        (function() {
+            const lang = (navigator.language || '').toLowerCase();
+            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+            let domain = 'www.amazon.co.uk'; // default UK
+            if (lang.startsWith('en-us') || tz.startsWith('America/')) {
+                domain = 'www.amazon.com';
+            } else if (lang.startsWith('de') || tz.startsWith('Europe/Berlin')) {
+                domain = 'www.amazon.de';
+            } else if (lang.startsWith('fr') || tz === 'Europe/Paris') {
+                domain = 'www.amazon.fr';
+            } else if (lang.startsWith('es') || tz === 'Europe/Madrid') {
+                domain = 'www.amazon.es';
+            } else if (lang.startsWith('it') || tz === 'Europe/Rome') {
+                domain = 'www.amazon.it';
+            } else if (tz.startsWith('Asia/Kolkata') || tz.startsWith('Asia/Calcutta')) {
+                domain = 'www.amazon.in';
+            } else if (tz.startsWith('Australia/')) {
+                domain = 'www.amazon.com.au';
+            } else if (tz === 'Asia/Tokyo') {
+                domain = 'www.amazon.co.jp';
+            } else if (lang.startsWith('en-ca') || tz.startsWith('America/Toronto') || tz.startsWith('America/Vancouver')) {
+                domain = 'www.amazon.ca';
+            }
+            if (domain !== 'www.amazon.co.uk') {
+                document.querySelectorAll('.book-card[data-asin]').forEach(function(a) {
+                    a.href = 'https://' + domain + '/dp/' + a.dataset.asin;
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
